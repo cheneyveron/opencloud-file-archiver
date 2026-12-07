@@ -3,6 +3,7 @@ import test from 'node:test'
 
 import {
   makeNormalizationPlan,
+  nextPageFromLink,
   normalizeDependabot,
   parseDependabotMetadata,
   validateWorkflowRun,
@@ -745,4 +746,12 @@ test('non-bot synchronize only disables auto-merge and performs no metadata writ
   assert.equal(result.quarantined, true)
   assert.equal(writes.length, 1)
   assert.match(writes[0].graphql, /disablePullRequestAutoMerge/)
+})
+
+test('cursor pagination follows the Link rel=next page and stops without one', () => {
+  const next = '<https://api.github.com/repos/o/r/dependabot/alerts?state=open&per_page=100&after=abc>; rel="next", <https://api.github.com/repos/o/r/dependabot/alerts?state=open&per_page=100&after=zzz>; rel="last"'
+  assert.equal(nextPageFromLink(next), '/repos/o/r/dependabot/alerts?state=open&per_page=100&after=abc')
+  assert.equal(nextPageFromLink('<https://api.github.com/x?after=q>; rel="prev"'), null)
+  assert.equal(nextPageFromLink(null), null)
+  assert.equal(nextPageFromLink(''), null)
 })
