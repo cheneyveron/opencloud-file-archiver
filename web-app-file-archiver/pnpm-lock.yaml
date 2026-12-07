@@ -192,7 +192,7 @@ overrides:
   re2js: 2.10.0
   zod: 4.6.7
   happy-dom@<21.0.4: 21.0.4
-  glob@<14.0.8: 14.0.8
+  glob@<14.0.7: 14.0.7
 
 importers:
 
@@ -1496,8 +1496,8 @@ packages:
     resolution: {integrity: sha512-sTSfBjoXBp89JvIKIefqw7U2CCebsc74kiY6awiGogKtoSGbgjYE/G/+l9sF3MWFPNc9IcoOC4ODfKHfxFmp0g==}
     engines: {node: '>= 0.4'}
 
-  glob@14.0.8:
-    resolution: {integrity: sha512-w68coPgTFGTQL94gtdcEn5pStLRCySYfa4ixIAjvGPBt5mAsLGc4idY61sWUiy8SO3EfZ10UPzAgcnSikzYh7g==}
+  glob@14.0.7:
+    resolution: {integrity: sha512-ob8P0VbyEjcLG2ycNYmzYhZj65kkcN5b7tt5moGhTq3rkXtuU8MB+i0GIzPtLnSHVF2DkK4M+nQRojDvsOGVJw==}
     engines: {node: 18 || 20 || >=22}
 
   global-modules@1.0.0:
@@ -3945,7 +3945,7 @@ snapshots:
       dunder-proto: 1.0.1
       es-object-atoms: 1.1.2
 
-  glob@14.0.8:
+  glob@14.0.7:
     dependencies:
       minimatch: 11.0.10
       minipass: 7.1.3
@@ -4043,7 +4043,7 @@ snapshots:
     dependencies:
       config-chain: 1.1.13
       editorconfig: 3.0.2
-      glob: 14.0.8
+      glob: 14.0.7
       js-cookie: 3.0.8
       nopt: 10.0.1
 
@@ -4754,7 +4754,7 @@ snapshots:
   vue3-gettext@4.0.1(vue@3.5.47(typescript@6.0.3)):
     dependencies:
       command-line-args: 6.0.2
-      glob: 14.0.8
+      glob: 14.0.7
       lilconfig: 3.1.3
       pofile: 1.1.4
       vue: 3.5.47(typescript@6.0.3)

@@ -18,5 +18,5 @@ overrides:
   "happy-dom@<21.0.4": 21.0.4
 
   # GHSA-c6wh-w8c3-cv3g, GHSA-qxr8-q827-836c: glob <=14.0.5 (build-time only, via
-  # js-beautify and vue3-gettext, which declare ^13). 14.0.8 is the latest v14-legacy.
-  "glob@<14.0.8": 14.0.8
+  # js-beautify and vue3-gettext, which declare ^13). 14.0.7 is the newest v14-legacy patch past the minimumReleaseAge cooldown.
+  "glob@<14.0.7": 14.0.7
