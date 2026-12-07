@@ -337,7 +337,7 @@ class GitHubApi {
     if (allowed.includes(response.status)) return { status: response.status, data: null }
     const text = await response.text()
     if (!response.ok) throw new Error(`GitHub API ${method} ${path} failed with ${response.status}: ${text.slice(0, 500)}`)
-    return { status: response.status, data: text ? JSON.parse(text) : null }
+    return { status: response.status, data: text ? JSON.parse(text) : null, link: response.headers.get('link') }
   }
 
   async graphql (query, variables) {
@@ -345,6 +345,36 @@ class GitHubApi {
     if (data?.errors?.length) throw new Error(`GitHub GraphQL failed: ${data.errors.map(({ message }) => message).join('; ')}`)
     return data?.data
   }
+}
+
+// Returns the path of the rel="next" page from a Link header, or null.
+// Endpoints such as Dependabot alerts reject the `page` parameter and only
+// paginate with an opaque cursor (`after`), which GitHub advertises here.
+export const nextPageFromLink = (link, apiUrl = 'https://api.github.com') => {
+  if (!link) return null
+  for (const part of link.split(',')) {
+    const match = part.match(/<([^>]+)>\s*;\s*rel="next"/)
+    if (!match) continue
+    const url = new URL(match[1], apiUrl)
+    return `${url.pathname}${url.search}`
+  }
+  return null
+}
+
+const cursorPaginated = async (api, path) => {
+  const values = []
+  const separator = path.includes('?') ? '&' : '?'
+  let next = `${path}${separator}per_page=100`
+  let exhausted = false
+  for (let pages = 1; pages <= 10 && next; pages += 1) {
+    const { data, link } = await api.request(next)
+    invariant(Array.isArray(data), `Expected an array from ${path}`)
+    values.push(...data)
+    next = nextPageFromLink(link, api.apiUrl)
+    if (!next) exhausted = true
+  }
+  invariant(exhausted, `Refusing to use a truncated API result from ${path}`)
+  return values
 }
 
 const paginated = async (api, path, expectedCount) => {
@@ -462,7 +492,7 @@ export async function normalizeDependabot ({ event, repository, api }) {
 
   const dependencies = parseDependabotMetadata(commit.commit.message)
   const changedFiles = (await paginated(api, `/repos/${repository}/pulls/${pullNumber}/files`, pullRequest.changed_files)).map(({ filename }) => filename)
-  const alerts = await paginated(api, `/repos/${repository}/dependabot/alerts?state=open`)
+  const alerts = await cursorPaginated(api, `/repos/${repository}/dependabot/alerts?state=open`)
   const ecosystem = pullRequest.head.ref.split('/')[1] || ''
   const planInputs = {
     dependencies,
