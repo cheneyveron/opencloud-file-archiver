@@ -6,9 +6,9 @@ schema_version: 1
 toolchains:
   # Security-patched compiler/runtime used for every build and acceptance run.
   # renovate: datasource=docker depName=golang versioning=docker
-  go: "1.27.4"
+  go: "1.27.5"
   # renovate: datasource=docker depName=golang versioning=docker
-  go_image: "golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280"
+  go_image: "golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1"
   # Reproducible extension build runtime; latest-host E2E proves compatibility.
   # renovate: datasource=docker depName=node versioning=docker
   node: "24.21.0"
@@ -16,7 +16,7 @@ toolchains:
   node_image: "node:24.21.0-bookworm@sha256:64af3819f9275802414d7cdc38c27e9d82bd564dec4d4da87d008255d36c63b4"
   # The extension's packageManager field is authoritative for reproducible builds.
   # renovate: datasource=npm depName=pnpm
-  pnpm: "12.26.0"
+  pnpm: "12.29.0"
   # Must match the @playwright/test version resolved in pnpm-lock.yaml.
   # renovate: datasource=docker depName=mcr.microsoft.com/playwright versioning=docker
   playwright_image: "mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5"
@@ -27,12 +27,12 @@ toolchains:
   # renovate: datasource=docker depName=aquasec/trivy versioning=docker
   trivy_image: "aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36"
   # renovate: datasource=go depName=golang.org/x/vuln
-  govulncheck: "v1.10.0"
+  govulncheck: "v1.11.0"
   # Buildx client and its BuildKit daemon are independently pinned.
   # renovate: datasource=github-releases depName=docker/buildx
   buildx: "v0.39.1"
   # renovate: datasource=docker depName=moby/buildkit versioning=docker
-  buildkit_image: "moby/buildkit:v0.35.1@sha256:baf6138eb8c37644800c7c913fba051e840ebb9ba13eaf92d92ef9a1712d0b4c"
+  buildkit_image: "moby/buildkit:v0.35.2@sha256:806a47f64ca083ba5729962932a9a5221cce2caf09948e20e671161835091f0c"
   # renovate: datasource=docker depName=tonistiigi/binfmt versioning=docker
   binfmt_image: "tonistiigi/binfmt:latest@sha256:400a4873b838d1b89194d982c45e5fb3cda4593fbfd7e08a02e76b03b21166f0"
   # Renovate receives a write-capable bot token, so its runtime is digest-pinned.
