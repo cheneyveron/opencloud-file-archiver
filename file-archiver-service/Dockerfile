@@ -8,10 +8,12 @@ RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/file-archiver-serv
 
 FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 
-# Security fixes can precede the next pinned Alpine image.
-RUN apk upgrade --no-cache libcrypto3 libssl3 \
-  && addgroup -S archiver \
-  && adduser -S -G archiver archiver \
+# The archiver account keeps uid/gid 100/101: the E2E tmpfs and existing volumes depend on
+# them. Create it before the upgrade, because busybox's post-install adds klogd, which otherwise
+# takes uid 100 and moves archiver to 101/102 (temp dir then fails with permission denied).
+RUN addgroup -S -g 101 archiver \
+  && adduser -S -u 100 -G archiver archiver \
+  && apk upgrade --no-cache busybox busybox-binsh ssl_client libcrypto3 libssl3 \
   && mkdir -p /tmp/opencloud-file-archiver \
   && chown archiver:archiver /tmp/opencloud-file-archiver
 USER archiver
