@@ -8,8 +8,9 @@ RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/file-archiver-serv
 
 FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
-# Security fixes can precede the next pinned Alpine image.
-RUN apk upgrade --no-cache libcrypto3 libssl3 \
+# Security fixes can precede the next pinned Alpine image. busybox, busybox-binsh
+# and ssl_client ship CVE-2026-124747 (fixed in 1.38.0-r12); Trivy blocks HIGH.
+RUN apk upgrade --no-cache busybox busybox-binsh ssl_client libcrypto3 libssl3 \
   && addgroup -S archiver \
   && adduser -S -G archiver archiver \
   && mkdir -p /tmp/opencloud-file-archiver \
